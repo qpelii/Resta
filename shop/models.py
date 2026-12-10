@@ -115,6 +115,8 @@ class Product(models.Model):
         blank=True,
         help_text="به شکل json نوشته شود."
     )
+    
+    number_of_sales = models.PositiveIntegerField(verbose_name="تعداد فروش", default=0 , editable=False)
 
     main_image = models.ImageField(verbose_name="تصویر اصلی", upload_to="products/")
 

@@ -1,0 +1,25 @@
+{% load shop_filters %}
+{% comment %} TODO:وقتی صفحه جزئیات محصول ساخته شد، href را به {{ product.get_absolute_url }} تغییر بده {% endcomment %}
+<a href="#" class="product-card{% if not product.in_stock %} is-soldout{% endif %}">
+    <div class="product-card-media">
+        {% if product.main_image %}
+        <img src="{{ product.main_image.url }}" alt="{{ product.name }}" loading="lazy">
+        {% endif %}
+
+        {% if not product.in_stock %}
+        <span class="product-badge product-badge-soldout">ناموجود</span>
+        {% elif product.discount_percent %}
+        <span class="product-badge">{{ product.discount_percent|to_persian_digits }}٪ تخفیف</span>
+        {% endif %}
+    </div>
+    <div class="product-card-body">
+        <h3>{{ product.name }}</h3>
+        <p>{{ product.short_description }}</p>
+        <div class="product-card-price">
+            {% if product.discount_percent %}
+            <span class="price-original">{{ product.price|toman }}</span>
+            {% endif %}
+            <span class="price-final">{{ product.final_price|toman }} تومان</span>
+        </div>
+    </div>
+</a>

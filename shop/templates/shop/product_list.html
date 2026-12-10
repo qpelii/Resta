@@ -1,0 +1,166 @@
+{% extends "shop/base.html" %}
+{% load static shop_filters %}
+
+{% block title %}{% if category %}{{ category.name }}{% elif q %}نتایج «{{ q }}»{% else %}همه محصولات{% endif %} | رستا{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'shop/css/product_list.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="listing">
+    <div class="container">
+
+        <div class="listing-head">
+            <div class="listing-title">
+                {% if category %}
+                <nav class="breadcrumb" aria-label="مسیر صفحه">
+                    <a href="{% url 'shop:search' %}">محصولات</a>
+                    {% if category.parent %}
+                    <span aria-hidden="true">›</span>
+                    <a href="{{ category.parent.get_absolute_url }}">{{ category.parent.name }}</a>
+                    {% endif %}
+                </nav>
+                <h1>{{ category.name }}</h1>
+                {% elif q %}
+                <h1>نتایج جستجو برای «{{ q }}»</h1>
+                {% else %}
+                <h1>همه محصولات</h1>
+                {% endif %}
+                <p class="listing-count">{{ total|to_persian_digits }} محصول</p>
+            </div>
+
+            {% comment %} TODO, test of search {% endcomment %}
+            {% comment %} <form method="get" class="listing-search" role="search">
+                <input type="search" name="q" value="{{ q }}" class="" placeholder="جستجو در محصولات رستا" aria-label="جستجو">
+                {% if sort != "best" %}<input type="hidden" name="sort" value="{{ sort }}">{% endif %}
+                <button type="submit" class="btn btn-primary">جستجو</button>
+            </form> {% endcomment %}
+        </div>
+
+        {% if nav_categories %}
+        <div class="category-chips">
+            {% for cat in nav_categories %}
+            <a href="{{ cat.get_absolute_url }}" class="chip">{{ cat.name }}</a>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="listing-layout">
+
+            {% comment %} filter {% endcomment %}
+            <aside class="filters" id="filters" aria-label="فیلتر محصولات">
+                <form method="get" id="filter-form">
+                    {% if q %}<input type="hidden" name="q" value="{{ q }}">{% endif %}
+                    {% if sort != "best" %}<input type="hidden" name="sort" value="{{ sort }}">{% endif %}
+
+                    <div class="filters-head">
+                        <h2>فیلتر بر اساس</h2>
+                        {% if has_filters %}
+                        <a href="{{ reset_url }}" class="filters-reset">پاک کردن</a>
+                        {% endif %}
+                    </div>
+
+                    <div class="filter-group">
+                        <h3>قیمت (تومان)</h3>
+                        <div class="price-range">
+                            <input type="text" name="min_price" inputmode="numeric" class="form-input"
+                                    value="{% if min_price is not None %}{{ min_price }}{% endif %}"
+                                    placeholder="{% if bounds.lowest %}از {{ bounds.lowest|toman }}{% else %}از{% endif %}"
+                                    aria-label="حداقل قیمت">
+                            <input type="text" name="max_price" inputmode="numeric" class="form-input"
+                                    value="{% if max_price is not None %}{{ max_price }}{% endif %}"
+                                    placeholder="{% if bounds.highest %}تا {{ bounds.highest|toman }}{% else %}تا{% endif %}"
+                                    aria-label="حداکثر قیمت">
+                        </div>
+                    </div>
+
+                    {% if available_colors %}
+                    <div class="filter-group">
+                        <h3>رنگ‌ها</h3>
+                        <div class="swatches">
+                            {% for color in available_colors %}
+                            <label class="swatch">
+                                <input type="checkbox" name="color" value="{{ color.id }}" data-autosubmit
+                                    {% if color.id|stringformat:"s" in selected_colors %}checked{% endif %}>
+                                <span class="swatch-dot" style="background: {{ color.hex_code }}"></span>
+                                <span class="swatch-name">{{ color.name }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <div class="filter-group">
+                        <label class="toggle">
+                            <input type="checkbox" name="in_stock" value="1" data-autosubmit {% if in_stock %}checked{% endif %}>
+                            <span>فقط کالاهای موجود</span>
+                        </label>
+                        <label class="toggle">
+                            <input type="checkbox" name="on_sale" value="1" data-autosubmit {% if on_sale %}checked{% endif %}>
+                            <span>فقط کالاهای تخفیف‌دار</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary filter-apply">اعمال فیلتر</button>
+                </form>
+            </aside>
+
+            <div class="listing-results">
+                <div class="listing-toolbar">
+                    <button type="button" class="btn filter-toggle" aria-controls="filters" aria-expanded="false">
+                        فیلترها{% if has_filters %} •{% endif %}
+                    </button>
+                    <div class="sort-bar">
+                        <span class="sort-label">مرتب شده بر اساس:</span>
+                        {% for s in sort_links %}
+                        <a href="{{ s.url }}" class="sort-pill{% if s.active %} is-active{% endif %}"
+                            {% if s.active %}aria-current="true"{% endif %}>{{ s.label }}</a>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                {% if page_obj.object_list %}
+                <div class="listing-grid">
+                    {% for product in page_obj %}
+                        {% include "shop/_product_card.html" %}
+                    {% endfor %}
+                </div>
+
+                {% if page_obj.has_other_pages %}
+                <nav class="pagination" aria-label="صفحه‌بندی">
+                    {% if page_obj.has_previous %}
+                    <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.previous_page_number }}" class="page-link">قبلی</a>
+                    {% endif %}
+
+                    {% for n in page_obj.paginator.page_range %}
+                        {% if n == page_obj.number %}
+                        <span class="page-link is-current" aria-current="page">{{ n|to_persian_digits }}</span>
+                        {% elif n >= page_obj.number|add:"-2" and n <= page_obj.number|add:"2" %}
+                        <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ n }}" class="page-link">{{ n|to_persian_digits }}</a>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if page_obj.has_next %}
+                    <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.next_page_number }}" class="page-link">بعدی</a>
+                    {% endif %}
+                </nav>
+                {% endif %}
+
+                {% else %}
+                <div class="listing-empty">
+                    <h2>محصولی پیدا نشد</h2>
+                    <p>
+                        {% if has_filters %}فیلترها را کم کنید یا قیمت را بازتر بگیرید.
+                        {% elif q %}عبارت دیگری را جستجو کنید یا از دسته‌بندی‌ها استفاده کنید.
+                        {% else %}هنوز محصولی در این بخش ثبت نشده است.{% endif %}
+                    </p>
+                    {% if has_filters %}
+                    <a href="{{ reset_url }}" class="btn btn-primary">پاک کردن فیلترها</a>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

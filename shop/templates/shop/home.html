@@ -91,7 +91,7 @@
     <div class="container">
         <div class="section-heading">
             <h2>پرفروش‌ترین‌ها</h2>
-            <a href="#" class="section-heading-link">مشاهده همه</a>
+            <a href="{% url 'shop:search' %}" class="section-heading-link">مشاهده همه</a>
         </div>
         <div class="product-grid" id="top-sell">
             {% for product in best_sellers %}

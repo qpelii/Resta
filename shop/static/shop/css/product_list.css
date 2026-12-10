@@ -1,0 +1,301 @@
+/* =========================================================
+   Product listing (search / category) — uses tokens from style.css
+   ========================================================= */
+
+.listing {
+  padding: var(--space-4) 0 var(--space-6);
+}
+
+/* ---------- Head ---------- */
+.listing-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-3);
+}
+.breadcrumb {
+  display: flex;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+.breadcrumb a:hover {
+  color: var(--brown-deep);
+  text-decoration: underline;
+}
+.listing-title h1 {
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+}
+.listing-count {
+  margin-top: 4px;
+  font-size: 0.88rem;
+}
+.listing-search {
+  display: flex;
+  gap: var(--space-1);
+  width: min(100%, 380px);
+}
+.listing-search .form-input {
+  flex: 1;
+}
+.listing-search .btn {
+  padding: 10px 22px;
+}
+
+/* ---------- Category chips ---------- */
+.category-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-bottom: var(--space-3);
+}
+.chip {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: background 0.15s ease;
+}
+.chip:hover {
+  background: var(--cream-deep);
+}
+
+/* ---------- Layout ---------- */
+.listing-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+/* ---------- Filters ---------- */
+.filters {
+  position: sticky;
+  top: 100px;
+  background: var(--cream-deep);
+  border-radius: var(--radius-m);
+  padding: var(--space-3);
+}
+.filters-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+.filters-head h2 {
+  font-size: 1.05rem;
+}
+.filters-reset {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--brown-deep);
+  text-decoration: underline;
+}
+.filter-group {
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--line);
+}
+.filter-group h3 {
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin-bottom: var(--space-1);
+}
+.price-range {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-1);
+}
+.price-range .form-input {
+  padding: 10px;
+  font-size: 0.82rem;
+  text-align: center;
+}
+.filter-apply {
+  width: 100%;
+  margin-top: var(--space-1);
+  padding: 10px;
+}
+
+.swatches {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.swatch,
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.swatch input,
+.toggle input {
+  accent-color: var(--brown-deep);
+}
+.swatch-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+  flex-shrink: 0;
+}
+
+/* ---------- Toolbar & sort ---------- */
+.listing-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+.sort-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+.sort-label {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin-left: 4px;
+}
+.sort-pill {
+  padding: 8px 16px;
+  border-radius: var(--radius-s);
+  background: var(--cream-deep);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: background 0.15s ease;
+}
+.sort-pill:hover {
+  background: color-mix(in srgb, var(--cream-deep) 70%, var(--gold));
+}
+.sort-pill.is-active {
+  background: var(--brown-deep);
+  color: var(--cream);
+}
+.filter-toggle {
+  display: none;
+  background: var(--cream-deep);
+  color: var(--ink);
+  padding: 10px 20px;
+}
+
+/* ---------- Grid & cards ---------- */
+.listing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: var(--space-3);
+}
+.listing-grid .product-card-media {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+.product-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.product-card .price-original {
+  font-size: 0.8rem;
+}
+.product-card.is-soldout .product-card-media img {
+  opacity: 0.55;
+  filter: grayscale(0.4);
+}
+.product-badge-soldout {
+  background: var(--ink-soft);
+}
+
+/* ---------- Pagination ---------- */
+.pagination {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: var(--space-4);
+}
+.page-link {
+  min-width: 40px;
+  height: 40px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-s);
+  background: var(--cream-deep);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+a.page-link:hover {
+  background: color-mix(in srgb, var(--cream-deep) 70%, var(--gold));
+}
+.page-link.is-current {
+  background: var(--brown-deep);
+  color: var(--cream);
+}
+
+/* ---------- Empty state ---------- */
+.listing-empty {
+  text-align: center;
+  padding: var(--space-6) var(--space-3);
+  background: var(--cream-deep);
+  border-radius: var(--radius-m);
+}
+.listing-empty h2 {
+  font-size: 1.2rem;
+  margin-bottom: var(--space-1);
+}
+.listing-empty p {
+  margin-bottom: var(--space-3);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .listing-layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+  /* روی موبایل فیلترها پشت دکمه «فیلترها» پنهان می‌شوند */
+  .filters {
+    display: none;
+    position: static;
+  }
+  .filters.is-open {
+    display: block;
+  }
+  .filter-toggle {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+  .listing-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sort-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .sort-label {
+    display: none;
+  }
+  .sort-pill {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .listing-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-2);
+  }
+  .listing-search {
+    width: 100%;
+  }
+}
