@@ -35,7 +35,6 @@
                             {% for child in category.children.all %}
                                 {% if child.is_active %}
                                     <a href="#">
-                                        {% comment %} TODO {% endcomment %}
                                     <a href="{{ child.get_absolute_url }}">
                                         {{ child.name }}
                                     </a>
@@ -43,7 +42,6 @@
                             {% endfor %}
                             
                             <a href="#" class="mega-col-all">
-                                {% comment %} TODO {% endcomment %}
                             <a href="{{ category.get_absolute_url }}" class="mega-col-all">
                                 مشاهده همه {{ category.name }}
                             </a>
