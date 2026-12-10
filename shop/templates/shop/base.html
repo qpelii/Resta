@@ -36,7 +36,7 @@
                                 {% if child.is_active %}
                                     <a href="#">
                                         {% comment %} TODO {% endcomment %}
-                                    {% comment %} <a href="{% url 'shop:category_detail' child.slug %}">TODO {% endcomment %}
+                                    <a href="{{ child.get_absolute_url }}">
                                         {{ child.name }}
                                     </a>
                                 {% endif %}
@@ -44,7 +44,7 @@
                             
                             <a href="#" class="mega-col-all">
                                 {% comment %} TODO {% endcomment %}
-                            {% comment %} <a href="{% url 'shop:category_detail' category.slug %}" class="mega-col-all"> {% endcomment %}
+                            <a href="{{ category.get_absolute_url }}" class="mega-col-all">
                                 مشاهده همه {{ category.name }}
                             </a>
                         </div>
